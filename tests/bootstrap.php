@@ -29,3 +29,7 @@ if (!defined('OC_CONSOLE')) {
 if (interface_exists(\OCA\OpenRegister\Mcp\IMcpToolProvider::class) === false) {
 	require_once __DIR__ . '/Stubs/Mcp/IMcpToolProvider.php';
 }
+
+if (class_exists(\OCA\OpenRegister\Mcp\RegisterMcpToolProvidersEvent::class) === false) {
+	require_once __DIR__ . '/Stubs/Mcp/RegisterMcpToolProvidersEvent.php';
+}
