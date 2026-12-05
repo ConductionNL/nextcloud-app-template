@@ -46,9 +46,10 @@ use OCP\IUserSession;
  *     ships in openregister PR #1466 — until that merges, apps implement the
  *     local stub at tests/Stubs/Mcp/IMcpToolProvider.php; once openregister is
  *     installed alongside this app the real interface takes over transparently.
- *  2. Register the provider in lib/AppInfo/Application.php under the service
- *     alias `OCA\OpenRegister\Mcp\IMcpToolProvider::{appId}` — OpenRegister's
- *     McpToolsService discovers per-app providers by exactly that alias key.
+ *  2. Announce the provider: McpProviderListener registers it on OpenRegister's
+ *     `RegisterMcpToolProvidersEvent`, and lib/AppInfo/Application.php wires that
+ *     listener. (The older container alias `IMcpToolProvider::{appId}` is being
+ *     retired from OpenRegister; do not use it in a new app.)
  *  3. Namespace every tool id `{appId}.{toolName}` (e.g. `apptemplate.ping`).
  *     The companion uses the prefix to route a tool call back to your app.
  *  4. Run per-object authorisation INSIDE invokeTool() — after argument
